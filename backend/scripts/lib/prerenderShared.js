@@ -107,9 +107,12 @@ function commitAndPush(relativeFilePaths, commitMessage) {
   // any commit whose author email it can't match to a real account (an
   // anti-spoofing measure), so a made-up bot address like
   // castme-bot@castme.wtf commits fine but its push never actually deploys.
-  // Defaulting to the real account email; GIT_AUTHOR_NAME can still be
-  // whatever you want since only the email is checked.
-  run(`git config user.email "${process.env.GIT_AUTHOR_EMAIL || "seangatua@gmail.com"}"`);
+  // Required, not defaulted — GIT_AUTHOR_NAME can still be whatever you
+  // want since only the email is checked.
+  if (!process.env.GIT_AUTHOR_EMAIL) {
+    throw new Error("GIT_AUTHOR_EMAIL must be set to a GitHub account with write access to this repo.");
+  }
+  run(`git config user.email "${process.env.GIT_AUTHOR_EMAIL}"`);
   run(`git config user.name "${process.env.GIT_AUTHOR_NAME || "CastMe Prerender Bot"}"`);
   run(`git add ${quoted}`);
   run(`git commit -m "${commitMessage}"`);

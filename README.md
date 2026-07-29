@@ -1,9 +1,55 @@
 # CASTME
 
-## Daily cast-guessing games — Movies, TV Shows, and Connections
+## Daily cast-guessing games — Movies, TV Shows, Connections, and Six Degrees
 
 Guess the movie or show from its cast, one revealed actor at a time. No accounts, no
 downloads — just a daily puzzle, browser-based, free to play.
+
+![Six Degrees of CastMe — connecting Michelle Pfeiffer to Cameron Diaz in 2 links](frontend/public/sixdegreeswinstate.png)
+
+---
+
+## Architecture
+
+**Frontend** — React 19 + Vite, one single-page app with no client-side router:
+navigation is native `pushState`/`popstate` synced against a plain `activeTab` state
+variable, since the whole app is 4 game modes plus a hub, not a general routing
+problem. Vitest + React Testing Library for component tests, deployed on Vercel with
+Speed Insights/Analytics wired in.
+
+**Backend** — Node/Express, deployed on Render. Nearly every route goes through
+Supabase's Postgres client; the one exception is Six Degrees' puzzle generator, which
+runs a real bidirectional BFS over a large actor/film graph using raw `pg` (Supabase's
+query builder doesn't express that well) with its own Postgres advisory lock so two
+concurrent admin "regenerate" calls can't race. Schema changes go through
+`node-pg-migrate` — see `backend/MIGRATIONS.md` for how the earliest hand-run `.sql`
+files were retroactively folded into that history.
+
+**Content pipeline** — TMDB is the source of truth for cast/credit data, but nothing
+in the request path calls TMDB live: every actor/film lookup goes through a
+Postgres-backed cache (`actor_filmography_cache`, `movie_cast_cache`) with its own
+429-backoff and failed-lookup cooldown, populated by offline import/seed scripts.
+Puzzles themselves are curated ahead of time by scripts that pull from real
+`player_games` win-rate data to calibrate difficulty tiers, not hand-picked.
+
+**Design pattern that shows up everywhere** — each of the 4 modes owns its own puzzle
++ stats/games table pair rather than sharing one generic schema (Connections has its
+own mistake-bucket convention, Six Degrees has no losing state at all). The one thing
+that *is* shared across every mode: the answer key is never sent to the client up
+front — Connections' tile tiers, Six Degrees' canonical path, and each day's actual
+movie/show are all revealed incrementally, server-side, per guess.
+
+**Billing & ops** — Stripe subscriptions with webhook-driven entitlement sync,
+cross-device restore via a signed short-lived token (no accounts/passwords), Sentry
+error tracking, Resend for transactional email, Web Push for reminders, and an
+admin dashboard (analytics, puzzle scheduling, difficulty prediction, feedback
+moderation) gated behind a shared admin key — all in this same repo, no separate
+internal tool.
+
+**Testing** — Jest + Supertest on the backend (Supabase mocked via a small chainable
+fake, see `backend/test/mockSupabase.js`), Vitest + RTL on the frontend, GitHub
+Actions CI running both independently so a backend-only change isn't blocked on
+frontend and vice versa.
 
 ---
 
