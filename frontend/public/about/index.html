@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About – CastMe</title>
+  <meta name="description" content="Learn what CastMe is, how the daily movie and TV show guessing game works, and why cast-based puzzles challenge movie fans." />
+  <style>
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.65}
+    main{max-width:760px;margin:0 auto;padding:2rem 1.25rem 4rem}
+    header{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;margin-bottom:1.25rem}
+    a{color:inherit;opacity:.85}
+    h2{margin-top:1.75rem}
+    ul{padding-left:1.25rem}
+    .tmdb-logo{max-width:220px;height:auto;opacity:.95}
+  </style>
+  <link rel="stylesheet" href="/site.css" />
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RJS7LXHW5W"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // Same consent-mode default as the main app (index.html) -- denied
+    // until there's a real consent-granting mechanism, so this static page
+    // doesn't quietly start collecting more than the SPA does.
+    gtag('consent', 'default', { 'analytics_storage': 'denied' });
+    gtag('js', new Date());
+    // No send_page_view override here (unlike the SPA's index.html) --
+    // this is a real, separate static document a crawler/visitor actually
+    // navigates to, so the automatic pageview is correct, not a duplicate.
+    gtag('config', 'G-RJS7LXHW5W');
+  </script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>About Castme</h1>
+      <a href="/">← Back to game</a>
+    </header>
+
+  <p><strong>CastMe</strong> is a daily movie-guessing game where you identify a film based only on its cast. It’s like Wordle, but instead of letters, you get actors — starting with the least recognizable cast member and working your way up to the stars. CastMe also has a <strong>TV Shows</strong> mode, played the same way, for guessing television series from their cast, and <strong>CastMe Connections</strong>, a third daily mode where you group 16 actors into 4 sets of 4 based on a movie or show they shared.</p>
+
+  <h2>What makes CastMe different</h2>
+  <p>Most movie trivia games rely on posters, quotes, or obvious clues. CastMe flips that: you’re forced to think like a real cinephile. You might recognize the lead immediately, but you might also win by spotting a character actor you’ve seen in a dozen films. That “wait… I know them” moment is the whole point.</p>
+
+  <h2>How the daily puzzle works</h2>
+  <ul>
+    <li><strong>One new puzzle per day, per mode</strong>: Movies, TV Shows, and Connections each update at midnight (local time based on your device).</li>
+    <li><strong>Six attempts</strong>: in Movies and TV Shows, you have six chances to guess the film or show.</li>
+    <li><strong>Cast reveals</strong>: each wrong guess (or skip) reveals another cast member.</li>
+    <li><strong>Hints without spoilers</strong>: the game gives you more cast information rather than plot or poster clues.</li>
+  </ul>
+
+  <h2>How to play (Movies &amp; TV Shows)</h2>
+  <ol>
+    <li>Look at the revealed cast member.</li>
+    <li>Type a movie title you believe matches.</li>
+    <li>If you don’t know, you can skip to reveal the next cast member.</li>
+    <li>Keep guessing until you solve it or run out of attempts.</li>
+  </ol>
+
+  <h2>CastMe Connections</h2>
+  <p>
+  <strong>Connections</strong> is a third daily mode: 16 actors appear on a grid, and
+  your job is to sort them into 4 groups of 4 based on a movie or TV show they all
+  appeared in together. Each puzzle is exclusively movies or exclusively TV shows —
+  never mixed — and the two alternate day to day, with a small badge above the
+  board showing which one you're playing. Groups range from easier (more
+  recognizable cast) to harder (more obscure), and you can make up to 4 mistakes
+  before the puzzle ends. Like Movies and TV Shows, today's Connections puzzle is
+  always free to play.
+  </p>
+
+  <h2>Stats and streaks</h2>
+  <p>CastMe tracks your gameplay stats so you can see how you’re improving over time — win rate, guess distribution, and streaks. For most players, these stats are stored locally in your browser (using localStorage), which means they’re tied to your device and browser profile. If you clear your browser data or switch devices, those stats may reset.</p>
+
+  <p>CastMe also awards <strong>milestone badges</strong> — First Win, Perfect Game, On Fire, Streak Legend, and others — as you hit gameplay milestones. Badges are free for everyone and are calculated from your own local stats.</p>
+
+  <h2>CastMe Premium</h2>
+  <p>
+  Today's puzzle is always free — for Movies, TV Shows, and Connections alike —
+  including the past 2 days of each archive. <strong>CastMe Premium</strong> is an
+  optional paid subscription that unlocks:
+  </p>
+  <ul>
+    <li><strong>Full archive access</strong> — replay every past puzzle across all three modes, not just the last 2 days.</li>
+    <li><strong>Hard Mode</strong> — a tougher variant with fewer guesses (Movies).</li>
+    <li><strong>Bot Replay</strong> — see how CastMe’s own bot would have solved that day’s puzzle, guess by guess.</li>
+    <li><strong>Stats Depth</strong> — your rank against all players, your hardest solves, best categories, and most-recognized actors.</li>
+  </ul>
+  <p>
+  Premium is billed monthly or annually and can be managed or canceled anytime from
+  the app. See our <a href="/terms">Terms of Service</a> and
+  <a href="/privacy">Privacy Policy</a> for billing and data details.
+  </p>
+
+  <h2>Daily reminders</h2>
+  <p>
+  If you don't want to forget a day, CastMe can remind you when a new puzzle drops
+  — either by email or, on supported devices, a push notification. This is
+  completely optional, separate from CastMe Premium, and you can unsubscribe at
+  any time from a link in every reminder email. See our
+  <a href="/privacy">Privacy Policy</a> for what's collected and how it's used.
+  </p>
+
+  <h2>Fair play</h2>
+  <p>CastMe is meant to be fun. Some people like to look things up — that’s their choice — but the game is designed to reward recognition and memory. If you play it straight, the difficulty curve makes sense: early cast members are intentionally harder, later cast members are intentionally easier.</p>
+  <h2>Why CastMe exists</h2>
+  
+  <p>
+  CastMe was created to explore a different way of engaging with movies. Instead
+  of relying on posters, taglines, or plot summaries, the game focuses on something
+  that movie fans often recognize instinctively: faces and names that feel
+  familiar even when you can’t immediately place them.
+  </p>
+
+  <p>
+  The idea came from the experience of watching a film and thinking, “I know that
+  actor — what else have they been in?” CastMe turns that moment into a puzzle.
+  It rewards long-term movie memory, attention to detail, and the kind of
+  pattern recognition that develops naturally when you watch a lot of films.
+  </p>
+
+  <h2>How difficulty is designed</h2>
+  <p>
+  Each daily puzzle is designed with a deliberate difficulty curve. The first
+  cast member is usually someone who appears frequently in films but is rarely
+  the main draw. As more guesses are used, the revealed cast members become more
+  recognizable, eventually leading to well-known supporting actors or leads.
+  </p>
+
+  <p>
+  This structure keeps the game fair. New players can still solve puzzles by the
+  end, while experienced players are rewarded for identifying films earlier.
+  The goal is not to be obscure for its own sake, but to create a satisfying
+  progression from uncertainty to clarity.
+  </p>
+
+  <h2>How CastMe compares to other daily games</h2>
+  <p>
+  Like other daily puzzle games, CastMe offers one shared challenge per day.
+  Everyone plays the same puzzle, which makes results comparable and sharable.
+  Unlike word-based puzzles, however, CastMe does not require language-specific
+  knowledge, spelling precision, or trivia memorization.
+  </p>
+
+  <p>
+  Instead, the game leans on visual memory and cultural familiarity. If you’ve
+  seen a movie, even casually, you may recognize its cast long before you remember
+  its title. This makes CastMe accessible to a wide range of players, from casual
+  movie watchers to dedicated cinephiles.
+  </p>
+
+  <h2>Looking ahead</h2>
+  <p>
+  CastMe is an evolving project. Future updates may include additional statistics,
+  difficulty tuning, accessibility improvements, and other features that improve
+  the overall experience while keeping the core game simple and spoiler-free.
+  </p>
+
+  <p>
+  The long-term goal is to keep CastMe lightweight, fair, and fun — a daily habit
+  that takes only a few minutes but rewards attention and curiosity.
+  </p>
+
+  <h2>The thinking behind cast-based puzzles</h2>
+  <p>
+  Movies are remembered in many ways: through scenes, quotes, music, or plot
+  twists. CastMe focuses on a different dimension — the people who bring those
+  stories to life. Actors often appear across decades, genres, and roles, creating
+  a mental web of associations that movie fans build over time without realizing
+  it.
+  </p>
+
+  <p>
+  By using cast information as the only clue, CastMe encourages players to rely on
+  recognition rather than recall. You do not need to remember exact titles or years.
+  Instead, the game rewards intuition: noticing when two actors frequently appear
+  in similar films, or when a supporting performer places a movie within a specific
+  era or genre.
+  </p>
+
+  <p>
+  This approach also avoids spoilers. Because no plot details or imagery are shown,
+  players can engage with films they have not seen without learning story outcomes.
+  The challenge is purely about connection, not content.
+  </p>
+
+  <h2>Who CastMe is for</h2>
+  <p>
+  CastMe is designed for anyone who enjoys movies, whether casually or obsessively.
+  Some players solve puzzles in one or two guesses by recognizing a single name.
+  Others enjoy the slow reveal, piecing together clues over several attempts.
+  </p>
+
+  <p>
+  There is no required expertise level. The game does not assume deep film theory
+  knowledge or encyclopedic recall. If you have ever recognized an actor and tried
+  to remember where you have seen them before, CastMe is built for that moment.
+  </p>
+
+
+  <h2>Movie &amp; TV data &amp; attribution</h2>
+  <p>CastMe uses third-party metadata to display cast information across Movies, TV Shows, and Connections puzzles. This product uses the TMDb API but is not endorsed or certified by TMDb.</p>
+  <p>If you’re curious about where the data comes from or you notice an error in a cast list, that’s usually a metadata issue upstream — but if you report it, we’ll do our best to patch the puzzle selection or improve the experience.</p>
+
+  <h2>Design principles</h2>
+  <p>
+  CastMe is intentionally minimal by design. The interface avoids unnecessary
+  visual elements so that attention stays on the puzzle itself. By removing
+  distractions such as timers, leaderboards, or aggressive prompts, the game
+  encourages thoughtful guessing rather than rushed decisions.
+  </p>
+
+  <p>
+  Each interaction is designed to be reversible and low-pressure. You can skip
+  without penalty, take breaks mid-puzzle, or return later without losing progress.
+  This makes CastMe suitable for short sessions while still rewarding deeper
+  engagement over time.
+  </p>
+
+  <h2>Accessibility and approachability</h2>
+  <p>
+  CastMe aims to be accessible across devices and experience levels. The game is
+  playable on both desktop and mobile browsers without requiring downloads or
+  accounts. Because puzzles rely on recognition rather than specialized knowledge,
+  players from different backgrounds can enjoy the game without prior preparation.
+  </p>
+
+  <p>
+  As the project evolves, accessibility considerations such as readability,
+  contrast, and interaction clarity remain a priority.
+  </p>
+  
+  <h2>Contact</h2>
+  <p>If you find a bug, have a feature request, or want to suggest a movie that would make a great future puzzle, email <strong>contact@castme.wtf</strong>.</p>
+
+  <h2>Credits</h2>
+  <p>Built with modern web tooling (React on the front end) and movie metadata services. CastMe is an independent project made for people who love movies and puzzles.</p>
+
+  </main>
+</body>
+</html>

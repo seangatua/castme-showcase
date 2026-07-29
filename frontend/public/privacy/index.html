@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy – CastMe</title>
+  <meta name="description" content="How CastMe handles anonymous gameplay data, local storage, and privacy." />
+  <style>
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.65}
+    main{max-width:760px;margin:0 auto;padding:2rem 1.25rem 4rem}
+    header{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;margin-bottom:1.25rem}
+    a{color:inherit;opacity:.85}
+    h2{margin-top:1.75rem}
+    ul{padding-left:1.25rem}
+  </style>
+  <link rel="stylesheet" href="/site.css" />
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RJS7LXHW5W"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // Same consent-mode default as the main app (index.html) -- denied
+    // until there's a real consent-granting mechanism, so this static page
+    // doesn't quietly start collecting more than the SPA does.
+    gtag('consent', 'default', { 'analytics_storage': 'denied' });
+    gtag('js', new Date());
+    // No send_page_view override here (unlike the SPA's index.html) --
+    // this is a real, separate static document a crawler/visitor actually
+    // navigates to, so the automatic pageview is correct, not a duplicate.
+    gtag('config', 'G-RJS7LXHW5W');
+  </script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Privacy Policy</h1>
+      <a href="/">← Back to game</a>
+    </header>
+
+    <p><strong>Last updated:</strong> July 25, 2026</p>
+
+    <p>CastMe (“we”, “us”, or “our”) operates <strong>castme.wtf</strong>. This Privacy Policy explains what information is collected when you use the site, how it is used, and what choices you have. CastMe is designed to be playable without accounts, logins, or personal profiles.</p>
+
+    <h2>1. What we collect</h2>
+
+    <h3>A. Information you provide</h3>
+    <p>CastMe does not require you to create an account, and we do not ask for your name, email address, phone number, or password in order to play the free game. If you contact us by email, we will receive whatever information you include in that message (such as your email address and message content) so we can respond.</p>
+    <p>If you purchase <strong>CastMe Premium</strong>, our payment processor (Stripe) collects the email address and payment details needed to process your subscription. We receive and store your email address, a Stripe customer identifier, and your subscription status — we do not receive or store your card number or other full payment details, which are handled directly by Stripe. This email is used only to confirm your subscription, manage billing, and let you restore Premium access on a new device; it is not used for marketing and is not required to play the free game. Today's puzzle and the past 2 days of each archive are free without Premium.</p>
+
+    <p>
+    <strong>Daily reminders (optional).</strong> You can choose to give us your email
+    address so we send you a message when a new daily puzzle drops (currently around
+    9am in the timezone you provide). If you do, we store your email address, the
+    anonymous device identifier ("anon ID") already used to track your local
+    gameplay, and your timezone, so the reminder arrives at the right time. This is
+    a separate, opt-in feature — it is not required to play, and it is not linked to
+    a CastMe Premium subscription unless you happen to use the same email for both.
+    Every reminder email includes an unsubscribe link, and unsubscribing stops
+    future emails immediately.
+    </p>
+
+    <p>
+    <strong>Push notifications (optional).</strong> On supported devices/browsers,
+    you can instead (or additionally) enable browser push notifications for the
+    same daily reminder. If you do, your browser generates a push subscription
+    (an endpoint URL and encryption keys, standard to the Web Push API) which we
+    store so we can deliver the notification — we do not receive any other
+    information from your browser as part of this. You can revoke this at any time
+    through your browser or device notification settings.
+    </p>
+
+    <p>
+    <strong>Premium interest list (optional).</strong> If you express interest in
+    CastMe Premium (for example, before a feature is fully available to you), we
+    store the email address you provide, along with your anon ID, so we can notify
+    you when it's ready. This list is separate from active Premium subscriptions and
+    from the daily-reminder list above.
+    </p>
+
+    <h3>B. Anonymous gameplay information</h3>
+    <p>To operate and improve the game, we may collect anonymous gameplay events such as:</p>
+    <ul>
+    <li>guesses submitted and whether a guess was correct</li>
+    <li>skips and reveal interactions</li>
+    <li>puzzle completion outcomes (win/loss)</li>
+    <li>aggregate stats such as guess distribution and completion rate</li>
+    <li>basic technical information needed for reliability (for example, error reports)</li>
+    </ul>
+    <p>This information is used for analytics and reliability. It is not intended to identify you as an individual.</p>
+
+    <h3>C. Local storage (your device)</h3>
+    <p>CastMe uses <strong>localStorage</strong> in your browser to store gameplay state such as your streak and local stats. This data stays on your device. Clearing site data in your browser may reset your streak and stats.</p>
+
+    <h3>D. Server logs and hosting</h3>
+    <p>Like most websites, our hosting providers may process standard server logs (such as request timestamps, device/browser information, and error logs). These logs are used for security and performance monitoring. We also use Vercel Analytics to understand aggregate site traffic (such as page views and general visit counts); this does not use tracking cookies and is not used to build individual profiles.</p>
+
+    <h3>E. Third-party movie metadata</h3>
+    <p>CastMe uses third-party movie and TV metadata services to display cast information across Movies, TV Shows, and Connections puzzles. This product uses the TMDb API but is not endorsed or certified by TMDb.</p>
+
+    <h3>F. Payment processing (Stripe)</h3>
+    <p>If you subscribe to CastMe Premium, your payment is handled entirely by <strong>Stripe</strong>, a PCI-compliant third-party payment processor. Stripe collects and stores your payment method details directly; CastMe never receives or stores your full card number. We store only the minimum needed to manage your subscription: your email address, a Stripe customer ID, and your current subscription status. You can review Stripe’s own privacy practices at their website.</p>
+
+    <h2>2. How we use information</h2>
+    <p>We use information to:</p>
+    <ul>
+    <li>run the game and deliver daily puzzles</li>
+    <li>calculate gameplay statistics and difficulty trends</li>
+    <li>debug issues and improve performance</li>
+    <li>protect the service from abuse and outages</li>
+    <li>process CastMe Premium subscriptions, confirm payment, and let you manage or cancel billing</li>
+    <li>let you restore Premium access on a new device using the email tied to your subscription</li>
+    <li>send you a daily reminder (by email or push notification) if you've opted in, and let you unsubscribe</li>
+    <li>notify you about CastMe Premium if you've joined the Premium interest list</li>
+    </ul>
+    <p>We do not sell your personal information, and we do not use your reminder or Premium-interest email for any purpose other than the one you signed up for.</p>
+
+    <h2>Data retention</h2>
+    <p>
+    Anonymous gameplay data is retained only as long as it is useful for operating
+    and improving the game. Aggregated statistics may be stored to understand puzzle
+    difficulty, success rates, and overall performance trends. We do not attempt to
+    link this information back to individual users.
+    </p>
+
+    <p>
+    If you contact us by email, we retain that correspondence only for as long as
+    necessary to respond or resolve the issue you raised.
+    </p>
+
+    <p>
+    If you subscribe to CastMe Premium, we retain your email address, Stripe customer
+    ID, and subscription status for as long as needed to administer your subscription
+    and let you restore access on a new device. If you cancel your subscription, we
+    may retain this record for a reasonable period afterward for billing history and
+    support purposes.
+    </p>
+
+    <p>
+    If you sign up for daily reminders, we retain your email (or push subscription)
+    and timezone until you unsubscribe or revoke notification permission, at which
+    point we stop sending further reminders. If you join the Premium interest list,
+    we retain that email until we've notified you or you ask us to remove it.
+    </p>
+
+    <h2>Regional privacy rights</h2>
+    <p>
+    Depending on your location, you may have certain rights regarding how your data
+    is processed. For example, users in some regions may have the right to request
+    access to, correction of, or deletion of personal information.
+    </p>
+
+    <p>
+    Because CastMe does not require accounts and does not intentionally collect
+    personal identifiers for gameplay, many of these rights are satisfied by design.
+    If you have questions about regional privacy rights, you may contact us using the
+    email address listed below.
+    </p>
+
+    <h2>International users</h2>
+    <p>
+    CastMe is operated from servers that may be located in different jurisdictions.
+    By using the site, you understand that information may be processed in locations
+    outside your country of residence, subject to applicable laws and safeguards.
+    </p>
+
+    <h2>Security and data protection</h2>
+    <p>
+    We take reasonable technical and organizational measures to protect the
+    information processed through CastMe. These measures are designed to prevent
+    unauthorized access, misuse, or loss of data within the limits of a lightweight,
+    browser-based game.
+    </p>
+
+    <p>
+    Because CastMe does not rely on user accounts or centralized personal profiles,
+    the amount of sensitive information involved is intentionally limited. Gameplay
+    progress and streaks are primarily stored locally on your device rather than on
+    our servers.
+    </p>
+
+    <p>
+    No method of transmission over the internet or method of electronic storage is
+    completely secure. While we strive to use commercially reasonable protections, we
+    cannot guarantee absolute security. Users should take standard precautions when
+    accessing any online service.
+    </p>
+
+    <h2>Data minimization</h2>
+    <p>
+    CastMe is built with a data-minimization philosophy. We collect only the
+    information necessary to operate the game, understand aggregate performance, and
+    maintain reliability. Features are intentionally designed to function without
+    requiring personal identifiers whenever possible.
+    </p>
+
+
+
+    <h2>3. Advertising (Google AdSense and Ezoic)</h2>
+    <p>
+    CastMe displays advertisements served by third-party advertising services —
+    currently Google AdSense and <strong>Ezoic</strong> — on the free version of the
+    site. These advertisements help support the operation and maintenance of the
+    site, including hosting and ongoing development.
+    </p>
+
+    <p>
+    When ads are displayed, these providers and their own advertising partners may
+    use cookies, web beacons, or similar technologies to serve, measure, and
+    personalize advertisements based on factors such as device type, browser
+    information, general location, and interaction with ads. Ezoic in particular
+    may use this information to choose ad size, format, and placement (including,
+    at times, a full-screen ad shown when opening a puzzle) based on your device
+    and the site's configuration.
+    </p>
+
+    <p>
+    Google and Ezoic each process this information in accordance with their own
+    privacy policies, not ours. You can learn more about how Google uses data from
+    sites that use its services and manage ad personalization preferences through
+    Google's ad settings, and review Ezoic's privacy policy on its own website for
+    details on its data collection and consent tools.
+    </p>
+
+    <p>
+    <strong>CastMe Premium subscribers do not see ads.</strong> Ads (including the
+    full-screen ad shown before a puzzle loads) are shown only on the free version
+    of the site; going Premium removes them entirely, in addition to Premium's
+    other benefits.
+    </p>
+
+    <h2>4. Cookies and similar technologies</h2>
+    <p>
+    CastMe itself does not require cookies to function for core gameplay. Game
+    features such as puzzles, streaks, and statistics rely primarily on local
+    storage in your browser.
+    </p>
+
+    <p>
+    However, on the free version of the site, third-party services (including
+    Google AdSense and Ezoic) may use cookies or similar technologies as described
+    above. These technologies are controlled by the third-party providers and are
+    subject to their respective privacy policies, not ours. CastMe Premium
+    subscribers do not see ads and are not subject to this ad-related data
+    collection.
+    </p>
+
+    <p>
+    If advertising features are added, removed, or modified, this Privacy Policy
+    will be updated to reflect how data is collected and used.
+    </p>
+
+
+
+    <h2>5. Your choices</h2>
+    <ul>
+    <li>You can clear localStorage/site data in your browser to remove local streak and stats.</li>
+    <li>You can manage ad personalization preferences through Google’s controls and Ezoic’s own consent/privacy tools.</li>
+    <li>You can subscribe to CastMe Premium to remove ads entirely.</li>
+    <li>You can choose not to contact us; email is optional.</li>
+    <li>You can unsubscribe from daily reminder emails at any time using the link in every reminder email.</li>
+    <li>You can revoke push notification permission at any time in your browser or device settings.</li>
+    <li>You can email us to ask that we remove you from the Premium interest list.</li>
+    </ul>
+    
+    <h2>Policy scope</h2>
+    <p>
+    This Privacy Policy applies only to information processed through castme.wtf.
+    It does not apply to external websites, services, or platforms that may be linked
+    from the site, including third-party movie resources or advertising destinations.
+    </p>
+
+    <p>
+    We encourage users to review the privacy policies of any third-party services
+    they interact with through external links.
+    </p>
+
+
+    <h2>6. Children’s privacy</h2>
+    <p>CastMe is intended for a general audience. We do not knowingly collect personal information from children under 13. If you believe a child has provided personal information, contact us and we will address it.</p>
+
+    <h2>7. Changes to this policy</h2>
+    <p>We may update this policy from time to time. Changes will be posted on this page with a revised “Last updated” date.</p>
+
+    <h2>8. Contact</h2>
+    <p>If you have questions about privacy, email <strong>contact@castme.wtf</strong>.</p>
+
+  </main>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "rewrites": [
+    { 
+      "source": "/s/:match*", 
+      "destination": "https://casted.onrender.com/s/:match*" 
+    },
+    { 
+      "source": "/api/og/:match*", 
+      "destination": "https://casted.onrender.com/api/og/:match*" 
+    },
+
+    { "source": "/about", "destination": "/about/index.html" },
+    { "source": "/privacy", "destination": "/privacy/index.html" },
+    { "source": "/terms", "destination": "/terms/index.html" },
+    { "source": "/devlog", "destination": "/devlog/index.html" },
+
+    { "source": "/movies", "destination": "/movies/index.html" },
+    { "source": "/tvshows", "destination": "/tvshows/index.html" },
+    { "source": "/connections", "destination": "/connections/index.html" },
+    { "source": "/six-degrees", "destination": "/six-degrees/index.html" },
+
+    { "source": "/movies/:gameNumber(\\d+)", "destination": "/movies/:gameNumber/index.html" },
+    { "source": "/tvshows/:gameNumber(\\d+)", "destination": "/tvshows/:gameNumber/index.html" },
+    { "source": "/connections/:gameNumber(\\d+)", "destination": "/connections/:gameNumber/index.html" },
+    { "source": "/six-degrees/:gameNumber(\\d+)", "destination": "/six-degrees/:gameNumber/index.html" },
+
+    { "source": "/(.*)", "destination": "/" }
+  ]
+}

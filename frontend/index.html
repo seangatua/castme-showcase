@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/favicon-circle-pink.png" />
+    <link rel="shortcut icon" href="/favicon-circle-pink.png">
+
+    <!-- Mobile / responsive -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#05050c" />
+
+
+    <link rel="manifest" href="/manifest.json">
+
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="CastMe">
+
+    <link rel="apple-touch-icon" href="/favicon.png">
+  
+
+    <!-- Primary SEO -->
+    <title>CastMe — Daily Cast Guessing Game</title>
+
+    <meta
+      name="description"
+      content="CastMe is a free daily cast-guessing game suite: guess the Movie or TV show from its cast in 6 tries, or group actors in CastMe Connections. Like Wordle, but with actors instead of letters. New puzzles every day."
+    />
+
+    <meta
+      name="keywords"
+      content="movie wordle, tv wordle, connections game, actor guessing game, cast guessing game, daily movie game, daily tv game, wordle daily movies, guess the movie, guess the show"
+    />
+
+    <link rel="canonical" href="https://castme.wtf/" />
+
+    <!-- Open Graph (for Discord, iMessage, etc.) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="CastMe" />
+    <meta
+      property="og:title"
+      content="CastMe – Movies, TV Shows & Connections Cast Guessing Games"
+    />
+    <meta
+      property="og:description"
+      content="Guess the Movie or TV show from its cast, reveal actors with each wrong guess, or group 16 actors by a shared credit in CastMe Connections. Three daily puzzles, all free to play on castme.wtf."
+    />
+    <meta property="og:url" content="https://castme.wtf/" />
+    <!-- TODO: create this image (1200x630ish) -->
+    <meta property="og:image" content="https://castme.wtf/social-card.png" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@castme" />
+    <meta
+      name="twitter:title"
+      content="CastMe – Movies, TV Shows & Connections"
+    />
+    <meta
+      name="twitter:description"
+      content="Three daily cast-guessing puzzles — Movies, TV Shows, and Connections. New puzzles every day. Play now on castme.wtf."
+    />
+    <meta name="twitter:image" content="https://castme.wtf/social-card.png" />
+
+    <!-- JSON-LD structured data for the game/app -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Game",
+      "name": "CastMe",
+      "url": "https://castme.wtf/",
+      "applicationCategory": "Game",
+      "operatingSystem": "Any",
+      "description": "CastMe is a daily cast-guessing game suite with three modes: Movies (guess the film from its cast in 6 tries), TV Shows (same mechanic for television), and Connections (group 16 actors into 4 sets of 4 by a shared movie or show). New puzzles every day.",
+      "author": {
+        "@type": "Person",
+        "name": "Sean Gatua"
+      }
+    }
+    </script>
+
+    <meta name="google-site-verification" content="yWQsTUSTHuwgg4RjFz2VIFLUig5klTgLQ9FqobUVgdw" />
+
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3148986325958409"
+     crossorigin="anonymous"></script>
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-RJS7LXHW5W"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+
+      // Consent Mode default -- must be set before the 'js'/'config' calls
+      // below so gtag.js sees it on its very first load. analytics_storage
+      // stays denied (no analytics cookies, cookieless pings only) until
+      // something in the app explicitly calls
+      // gtag('consent', 'update', { analytics_storage: 'granted' }) --
+      // there's no consent banner wired up yet, so this is denied by
+      // default with no path to granted right now.
+      gtag('consent', 'default', {
+        'analytics_storage': 'denied'
+      });
+
+      gtag('js', new Date());
+
+      // send_page_view disabled -- App.jsx fires page_view manually on
+      // every real mode switch instead, since this is a client-side-routed
+      // SPA (pushState, never a real navigation) where the automatic
+      // pageview would otherwise only ever fire once, on first load.
+      gtag('config', 'G-RJS7LXHW5W', { send_page_view: false });
+    </script>
+
+  </head>
+  <body>
+    <noscript>CastMe is a daily cast-guessing game suite — Movies, TV Shows, and Connections. Guess the film or show from its cast, or group actors by a shared credit. Enable JavaScript to play.</noscript>
+    <div id="root">
+      <!--
+        Real fallback content for crawlers/reviewers that don't wait for
+        client-side JS (e.g. AdSense's review crawler) — React's
+        createRoot(...).render() fully replaces this the moment it mounts,
+        so it exists purely so the raw HTML response for "/" isn't an empty
+        shell. display:none below keeps it out of the visible paint for
+        real browsers (it still flashed visibly for a beat before JS
+        finished loading) — a crawler that fully renders the page (JS+CSS)
+        evaluates the final state after React has already mounted anyway,
+        and one reading raw HTML/text without rendering still sees this
+        markup regardless of the CSS.
+      -->
+      <main style="display:none;max-width:760px;margin:0 auto;padding:2rem 1.25rem;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.65;color:#e5e7eb;background:#05050c">
+        <h1 style="font-family:'Space Grotesk',system-ui,sans-serif">CastMe</h1>
+        <p>CastMe is a daily cast-guessing game suite. Pick a puzzle to play today:</p>
+        <ul>
+          <li><a href="/movies" style="color:#a5b4fc">CastMe Movies</a> — guess the film from its cast, one revealed actor at a time.</li>
+          <li><a href="/tvshows" style="color:#5eead4">CastMe TV Shows</a> — the same mechanic, guessing television series.</li>
+          <li><a href="/connections" style="color:#d8b4fe">CastMe Connections</a> — group 16 actors into 4 sets of 4 by a shared movie or show.</li>
+        </ul>
+        <p>New puzzles every day, free to play, with an optional Premium archive of every past puzzle.</p>
+      </main>
+    </div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

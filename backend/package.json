@@ -1,0 +1,40 @@
+{
+  "name": "casted-backend",
+  "version": "1.0.0",
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node index.js",
+    "test": "jest",
+    "import:movies": "node scripts/importMovies.js",
+    "seed:puzzles": "node scripts/seedPuzzles.js",
+    "migrate:create": "node-pg-migrate create",
+    "migrate:up": "node -r dotenv/config node_modules/.bin/node-pg-migrate up",
+    "migrate:down": "node -r dotenv/config node_modules/.bin/node-pg-migrate down",
+    "loadtest": "node scripts/loadtest.js"
+  },
+  "dependencies": {
+    "@sentry/node": "^10.65.0",
+    "@supabase/supabase-js": "^2.84.0",
+    "canvas": "^3.2.1",
+    "cors": "^2.8.5",
+    "date-fns-tz": "^3.2.0",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "express-rate-limit": "^8.5.2",
+    "geoip-lite": "^2.0.0",
+    "helmet": "^8.3.0",
+    "node-cron": "^4.2.1",
+    "node-fetch": "^2.7.0",
+    "pg": "^8.11.3",
+    "resend": "^6.10.0",
+    "stripe": "^22.3.0",
+    "web-push": "^3.6.7"
+  },
+  "devDependencies": {
+    "autocannon": "^8.0.0",
+    "jest": "^30.4.2",
+    "node-pg-migrate": "^8.0.4",
+    "supertest": "^7.2.2"
+  }
+}

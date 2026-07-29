@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Devlog – CastMe</title>
+  <meta name="description" content="A running log of how CastMe was built and how it's changed over time — from the first daily movie puzzle to Connections, Premium, the Hub redesign, and Six Degrees." />
+  <style>
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.65}
+    main{max-width:760px;margin:0 auto;padding:2rem 1.25rem 4rem}
+    header{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;margin-bottom:1.25rem}
+    a{color:inherit;opacity:.85}
+    h2{margin-top:2.25rem;margin-bottom:.35rem}
+    .entry-date{display:block;font-size:.85rem;opacity:.6;font-weight:600;letter-spacing:.02em;text-transform:uppercase;margin-bottom:.15rem}
+    ul{padding-left:1.25rem}
+    .intro{opacity:.85}
+  </style>
+  <link rel="stylesheet" href="/site.css" />
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-RJS7LXHW5W"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    // Same consent-mode default as the main app (index.html) -- denied
+    // until there's a real consent-granting mechanism, so this static page
+    // doesn't quietly start collecting more than the SPA does.
+    gtag('consent', 'default', { 'analytics_storage': 'denied' });
+    gtag('js', new Date());
+    // No send_page_view override here (unlike the SPA's index.html) --
+    // this is a real, separate static document a crawler/visitor actually
+    // navigates to, so the automatic pageview is correct, not a duplicate.
+    gtag('config', 'G-RJS7LXHW5W');
+  </script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>CastMe Devlog</h1>
+      <a href="/">← Back to game</a>
+    </header>
+
+    <p class="intro">
+    CastMe is built and maintained by one person. This is a running log of
+    what's changed and why — mostly for players who are curious what's new,
+    partly so there's an honest record of how a solo daily-puzzle project
+    actually grows. Newest entries first.
+    </p>
+
+    <h2>Six Degrees of CastMe (Beta)</h2>
+    <span class="entry-date">July 2026</span>
+    <p>
+    A fourth mode, and a different kind of puzzle than the first three:
+    instead of revealing a cast one actor at a time, you're given two actors
+    and have to connect them through a chain of shared films — name a movie
+    your current actor was in, pick a real costar from that film, and repeat
+    until you reach the target. There's no losing state; every valid chain
+    eventually gets there. What's graded is <em>how well</em> you got there —
+    an Efficiency score (how close your path was to the true shortest
+    connection) and an Obscurity score (how deep-cut the films and actors you
+    used were, compared to the obvious route). A hint system exists for
+    players who get stuck, but leaning on it too much zeroes out your score
+    for that attempt rather than quietly rescuing it.
+    </p>
+    <p>
+    Six Degrees launched in Early Access for CastMe Premium players first,
+    with a vote-to-unlock prompt for everyone else — partly to stress-test the
+    scoring and puzzle-generation system on real play before opening it up,
+    partly because "coming soon" felt dishonest for a feature that might take
+    months to fully season. Early Access is the honest version of that: it's
+    real, it's live, and it's not final yet.
+    </p>
+
+    <h2>The Hub redesign</h2>
+    <span class="entry-date">July 2026</span>
+    <p>
+    Every new visitor used to land directly inside a Movies puzzle — the
+    thinking being that a guaranteed-good "welcome puzzle" was a safer first
+    impression than an empty menu. In practice it meant every cold visitor's
+    first choice was made for them, regardless of what actually brought them
+    to the site. The hub is now the default landing point instead, with a
+    short welcome popup for brand-new visitors that lets them pick Movies, TV
+    Shows, or Connections themselves. Direct links (movies, TV, Connections)
+    still skip straight to that mode — the hub is the default for someone
+    with no stated preference, not a forced extra step for everyone.
+    </p>
+
+    <h2>CastMe Connections</h2>
+    <span class="entry-date">July 2026</span>
+    <p>
+    A third daily mode, and a different kind of puzzle from Movies and TV
+    Shows: 16 actors on a grid, and the job is sorting them into 4 groups of
+    4 by a movie or show they share — no guessing a single title, no cast
+    reveals, just pattern-matching against a web of overlapping filmographies.
+    Groups run from more recognizable casts to genuinely obscure ones, and
+    every puzzle is exclusively movies or exclusively TV, alternating day to
+    day. It shares the same daily-puzzle backbone as the other two modes —
+    one puzzle, everyone plays the same grid, free to play the day it drops.
+    </p>
+
+    <h2>CastMe Premium</h2>
+    <span class="entry-date">April 2026</span>
+    <p>
+    Today's puzzle has always been free, and always will be — Premium exists
+    for the players who want more of it: the full archive instead of just the
+    last 2 days, Hard Mode, a Bot Replay that shows how CastMe's own solver
+    would have worked through that day's puzzle, and deeper stats (rank
+    against every other player, hardest solves, most-recognized actors).
+    Some of the earliest, most active players were grandfathered in for free
+    — a small thank-you for playing before there was any reason to.
+    </p>
+
+    <h2>TV Shows</h2>
+    <span class="entry-date">March 2026</span>
+    <p>
+    The same core mechanic as Movies — guess from a slowly-revealing cast —
+    applied to television instead of film. It runs as its own independent
+    puzzle and archive, not a reskin, since a TV cast (rotating over seasons,
+    guest stars, ensemble shows) behaves pretty differently from a fixed film
+    cast when it comes to picking a fair, satisfying reveal order.
+    </p>
+
+    <h2>The beginning</h2>
+    <span class="entry-date">November 2025</span>
+    <p>
+    CastMe started as exactly one thing: a daily movie puzzle where you guess
+    the film from its cast, one actor revealed per wrong guess, six tries.
+    The first version was about as bare as a working puzzle can be — a
+    database connection, a "today vs. yesterday" puzzle, and cast photos on
+    flip tiles. Almost everything else in CastMe now (the archive, streaks,
+    stats, the other three modes) grew out of players actually using that one
+    puzzle daily.
+    </p>
+
+    <h2>What's next</h2>
+    <p>
+    A public launch for Six Degrees, once Early Access has run long enough
+    to season the puzzle generation and scoring. Beyond that: a more
+    consistent daily posting habit, since distribution — not more features —
+    is the real bottleneck for a project like this right now. See the
+    <a href="/about">About page</a> for more on how CastMe thinks about
+    difficulty, fairness, and design.
+    </p>
+
+  </main>
+</body>
+</html>

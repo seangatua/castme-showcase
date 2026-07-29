@@ -1,0 +1,5 @@
+### Title: Improvement to stats modal - user creation  
+
+**Description:** Need an enhancement to the stats modal and improvement to the app in general by allowing users to keep track of stats. For stats to be kept track of, there needs to be an addition of a 'user' feature where players' stats are associated with their accounts and can manage/look/visualize their progress (daily and career).  
+
+**Caveat:** Now I don't want people's stats to be locked behind a forced 'signup page' after their first puzzle. I would prefer it to be where people have their first week of puzzles' stats kept (localstorage*) then the signup page can appear for them to track their progress or when they see their stats can't be transferred to another device because there's no account associated with the account. This would encourage the user to make an account and track progress, and we will store account info on Supabase (I think using Supabase auth).
